@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Fresque des métiers Tech autour de l’IA pour les lycéens : 16 cartes illustrées et 10 situations pour découvrir qui intervient et pourquoi.">
+<meta name="description" content="Fresque des métiers Tech autour de l’IA pour les lycéens : 16 cartes illustrées et quatre phases pour découvrir qui intervient et pourquoi.">
 <title>Fresque des métiers Tech autour de l’IA pour les lycéens | My Page</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M4 20h32M20 4v32M8 8l24 24M32 8 8 32' fill='none' stroke='currentColor' stroke-width='3'/%3E%3C/svg%3E">
 <script>
@@ -218,6 +218,10 @@ button.trading-card:is(:hover, :focus-visible)::after, .trading-card.is-tilting:
 .question-block { margin-top: auto; padding-top: 24px; border-top: 1px solid var(--cp-border); }
 .question-label { color: var(--cp-label); font-size: 11px; font-weight: 650; margin-bottom: 14px; }
 .question { max-width: 580px; font-size: clamp(25px, 2.3vw, 34px); line-height: 1.16; margin-bottom: 24px; letter-spacing: -.025em; }
+.phase-issues { margin: 0 0 20px; padding-left: 1.2em; font-size: clamp(15px,1.35vw,19px); line-height: 1.42; }
+.phase-issues li + li { margin-top: 6px; }
+.phase-issues li::marker { color: var(--cp-label); }
+.question-block:has(.phase-issues) .question { margin-bottom: 12px; }
 .briefing-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
 .briefing-footer .small { max-width: 190px; }
 .board-panel { display: flex; flex-direction: column; padding: 24px; }
@@ -237,7 +241,7 @@ button.trading-card:is(:hover, :focus-visible)::after, .trading-card.is-tilting:
 .pick[aria-pressed="true"] .check { opacity: 1; }
 .round-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin: 24px 0; }
 .board-panel .round-actions { margin-bottom: 0; margin-top: auto; padding-top: 24px; }
-.answer-section-head { margin-bottom: 22px; }
+.answer-section-head { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:12px 24px; margin-bottom:22px; }
 .answer-section-head .eyebrow { margin-bottom: 10px; }
 .answer-section-head h1 { font-size: clamp(32px, 5vw, 64px); margin: 0; }
 .answer-grid { display: grid; grid-template-columns: repeat(var(--answer-columns), minmax(0, 1fr)); gap: 18px; }
@@ -249,6 +253,15 @@ button.trading-card:is(:hover, :focus-visible)::after, .trading-card.is-tilting:
 .answer-identity p { margin: 0; color: var(--cp-text-muted); font-size: 13px; }
 .answer-reason { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--cp-border); }
 .answer-reason p { font-size: clamp(15px, 1.45vw, 20px); line-height: 1.5; margin: 6px 0 0; }
+.answer-grid--dense { gap: 12px; }
+.answer-grid--dense .answer-card { padding: clamp(14px,1.25vw,20px); }
+.answer-grid--dense .answer-identity { grid-template-columns: clamp(48px,4.6vw,74px) minmax(0,1fr); gap: 10px; }
+.answer-grid--dense .answer-card h2 { font-size: clamp(19px,1.65vw,27px); }
+.answer-grid--dense .answer-identity p { font-size: 12px; overflow-wrap: anywhere; }
+.answer-grid--dense .answer-reason p { font-size: clamp(15px,1.26vw,19px); }
+@media (max-width: 1100px) {
+  .answer-grid--dense { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
 .solution .takeaway { margin: 16px 0; padding: 14px 20px; border-left: 3px solid var(--cp-label); background: var(--cp-accent-soft); color: var(--cp-text); border-radius: 0 12px 12px 0; font-size: clamp(15px, 1.5vw, 20px); line-height: 1.4; }
 .solution details { margin: 14px 0; padding: 12px 0; }
 .solution .round-actions { margin-bottom: 0; }
@@ -261,6 +274,149 @@ details p { margin: 14px 0 0; }
 .guide-grid p, .guide-grid li { font-size: 15px; }
 .guide-grid ol { padding-left: 22px; }
 .guide-grid li { padding-left: 5px; margin-bottom: 14px; }
+.guide-heading { margin-top: 36px; }
+.guide-phase { margin-bottom: 18px; }
+.guide-phase h3 { font-size: clamp(22px,2.4vw,36px); }
+.guide-roles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 0 0 20px; }
+.guide-roles > div { padding: 12px; border-left: 2px solid var(--cp-border-strong); }
+.guide-roles dt { font-weight: 650; color: var(--cp-label); }
+.guide-roles dd { margin: 4px 0 0; }
+.project-kit {
+  margin: 28px 0;
+  padding: clamp(18px, 3vw, 36px);
+  border: 1px solid var(--cp-border-strong);
+  border-radius: 20px;
+  background: linear-gradient(155deg, var(--cp-accent-soft), var(--cp-bg-elevated) 64%);
+}
+.kit-heading { border-bottom: 1px solid var(--cp-border); padding-bottom: 16px; margin-bottom: 20px; }
+.kit-heading :is(h2,h4) {
+  font: 650 clamp(24px, 3vw, 40px)/1.12 Bahnschrift, "Segoe UI", sans-serif;
+  letter-spacing: -.035em; margin: 6px 0 0;
+}
+.project-kit, .product-assembly {
+  --cp-piece-field:#dbe7f6; --cp-piece-paper:#fff; --cp-piece-wash:#c8defa; --cp-piece-blue:#1a59aa;
+  --cp-piece-ink:#102b53; --cp-piece-line:#5075a5; --cp-piece-ghost:#a7bdd9; --cp-piece-shadow:#bacde5;
+}
+.kit-gallery { display:grid; grid-template-columns:minmax(0,1.16fr) repeat(2,minmax(0,1fr)); gap:14px; }
+.kit-gallery--wide { grid-template-columns:minmax(0,1.24fr) repeat(4,minmax(0,1fr)); }
+.kit-piece { min-width:0; border:1px solid var(--cp-border-strong); border-radius:10px; overflow:hidden; background:var(--cp-surface); }
+.kit-art, .assembly-thumb {
+  background:radial-gradient(circle,var(--cp-piece-ghost) 1px, transparent 1px) 2px 2px / 11px 11px, var(--cp-piece-field);
+  color:var(--cp-piece-ink);
+}
+.kit-art { display:grid; place-items:center; min-height:134px; padding:4px 6px; border-bottom:1px solid var(--cp-border-strong); }
+.artifact-art { display:block; width:100%; height:auto; }
+.kit-art .artifact-art { max-width:280px; }
+.artifact-art :is(.paper,.blue,.frame,.wash,.shadow,.ghost,.white) { stroke:none; }
+.artifact-art .paper { fill:var(--cp-piece-paper); stroke:var(--cp-piece-line); stroke-width:1; }
+.artifact-art .blue { fill:var(--cp-piece-blue); }
+.artifact-art .frame { fill:var(--cp-piece-field); stroke:var(--cp-piece-line); stroke-width:1; }
+.artifact-art .wash { fill:var(--cp-piece-wash); }
+.artifact-art .shadow { fill:var(--cp-piece-shadow); }
+.artifact-art .ghost { fill:var(--cp-piece-ghost); }
+.artifact-art .white { fill:var(--cp-piece-paper); }
+.artifact-art :is(.line,.thin,.ink-line,.dash,.white-line) { fill:none; stroke:var(--cp-piece-blue); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.artifact-art .thin { stroke-width:1; stroke:var(--cp-piece-line); }
+.artifact-art .ink-line { stroke:var(--cp-piece-ink); stroke-width:1.4; }
+.artifact-art .dash { stroke:var(--cp-piece-line); stroke-width:1; stroke-dasharray:3 3; }
+.artifact-art .white-line { stroke:var(--cp-piece-paper); stroke-width:1.8; }
+.artifact-art text { fill:var(--cp-piece-ink); font:700 8px "Segoe UI",sans-serif; letter-spacing:.35px; }
+.artifact-art .big-label { font-size:12px; }
+.artifact-art .white-label { fill:var(--cp-piece-paper); }
+.kit-piece-copy { padding:12px 13px 15px; }
+.kit-piece-copy > strong { display:block; font-size:clamp(17px,1.45vw,22px); line-height:1.2; }
+.kit-maker { display:block; margin-top:5px; font-size:12px; font-weight:600; color:var(--cp-label); }
+.kit-piece-copy p { margin:8px 0 0; color:var(--cp-text-muted); line-height:1.35; font-size:14px; }
+.kit-handoff { margin:16px 0 0; padding-left:12px; border-left:3px solid var(--cp-label); color:var(--cp-text-muted); }
+.kit-handoff strong { display:block; color:var(--cp-text); }
+.guide-phase .project-kit { padding:clamp(14px,2vw,24px); }
+.product-assembly {
+  margin:28px 0; padding:clamp(18px,2.4vw,36px); border:1px solid var(--cp-border-strong); border-radius:20px;
+  background:radial-gradient(circle,var(--cp-border) 1px,transparent 1px) 0 0 / 20px 20px, var(--cp-bg-elevated);
+}
+.assembly-heading { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:8px 20px; margin-bottom:20px; }
+.assembly-heading :is(h1,h2) { margin:6px 0 0; font-size:clamp(35px,4.7vw,65px); line-height:1; }
+.product-assembly--live { margin-top:0; }
+.assembly-heading p { max-width:35ch; margin:0; color:var(--cp-text-muted); line-height:1.35; }
+.assembly-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.65fr); grid-template-areas:"brief build" "brief service" "proof service" "operate operate"; gap:12px 24px; }
+.assembly-bay { position:relative; min-width:0; border:1px solid var(--cp-border-strong); padding:10px; background:var(--cp-bg); border-radius:9px; }
+.assembly-bay--1 { grid-area:brief; }
+.assembly-bay--2 { grid-area:build; }
+.assembly-bay--3 { grid-area:proof; }
+.assembly-bay--4 { grid-area:operate; background:var(--cp-accent-soft); }
+.assembly-bay:is(.assembly-bay--1,.assembly-bay--3)::after {
+  content:""; position:absolute; top:50%; left:100%; width:25px; border-top:2px dotted var(--cp-label);
+}
+.assembly-bay--2::after { content:""; pointer-events:none; position:absolute; top:100%; left:50%; height:13px; border-left:2px dotted var(--cp-label); }
+.assembly-bay--4::before { content:""; position:absolute; bottom:100%; right:38%; height:13px; border-left:2px dotted var(--cp-label); }
+.assembly-bay header { display:flex; align-items:center; gap:9px; margin-bottom:8px; }
+.assembly-index { color:var(--cp-label); font:650 21px/1 Bahnschrift,"Segoe UI",sans-serif; }
+.assembly-bay h3 { margin:0; font-size:16px; }
+.assembly-bay header p { margin:1px 0 0; color:var(--cp-text-muted); font-size:11px; line-height:1.25; }
+.assembly-bay ul { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; padding:0; margin:0; list-style:none; }
+.assembly-bay:is(.assembly-bay--1,.assembly-bay--3) ul { grid-template-columns:minmax(0,1fr); }
+.assembly-bay li > :is(a,div) {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:5px; height:100%; padding:5px; background:var(--cp-surface);
+  border:1px solid var(--cp-border); border-radius:6px; color:var(--cp-text); text-decoration:none; font-size:12px; font-weight:650; line-height:1.25;
+}
+.assembly-bay:is(.assembly-bay--1,.assembly-bay--3) li > :is(a,div) { grid-template-columns:72px minmax(0,1fr); align-items:center; gap:8px; }
+.assembly-bay li > a:hover { border-color:var(--cp-label); }
+.assembly-thumb { display:block; min-width:0; border-radius:4px; }
+.assembly-bay:is(.assembly-bay--2,.assembly-bay--4) .assembly-thumb .artifact-art { max-height:61px; }
+.assembly-service { grid-area:service; min-width:0; margin:0; padding:clamp(12px,1.6vw,22px); border:1px solid var(--cp-label); border-radius:12px; background:var(--cp-surface); }
+.assembly-browser { border:1px solid var(--cp-piece-line); border-radius:8px; margin-top:8px; overflow:hidden; color:var(--cp-piece-ink); background:var(--cp-piece-paper); }
+.assembly-window { display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:6px 10px; background:var(--cp-piece-field); font-size:12px; line-height:1.3; }
+.assembly-window span { color:var(--cp-piece-blue); letter-spacing:2px; font-size:8px; }
+.assembly-question { width:fit-content; max-width:90%; margin:8px 9px 5px auto; padding:5px 9px; border-radius:6px; background:var(--cp-piece-wash); font-weight:600; }
+.assembly-response { margin:4px 10px 3px; }
+.assembly-citation { width:fit-content; margin:5px 10px 8px; padding:2px 5px; border:1px solid var(--cp-piece-line); border-radius:4px; font-size:11px; }
+.assembly-circuit { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1.15fr) auto minmax(0,1fr); gap:8px; margin-top:10px; align-items:stretch; }
+.assembly-circuit > div { min-width:0; border:1px solid var(--cp-border-strong); border-radius:6px; padding:5px 8px; background:var(--cp-bg); }
+.assembly-circuit .assembly-app { border-color:var(--cp-label); }
+.assembly-circuit > span { align-self:center; color:var(--cp-label); }
+.assembly-circuit div span { display:block; color:var(--cp-text-muted); font-size:12px; line-height:1.35; }
+.assembly-sources { margin:8px 0 0; padding:5px 8px; color:var(--cp-text-muted); border:1px dashed var(--cp-border-strong); border-radius:6px; font-size:12px; }
+.assembly-sources span { color:var(--cp-label); }
+.product-assembly--live :is(.assembly-bay,.assembly-service) { animation:assemble-in .6s cubic-bezier(.15,.55,.3,1) both; }
+.product-assembly--live .assembly-bay--1 { --assembly-x:-12px; }
+.product-assembly--live .assembly-bay--2 { --assembly-y:-12px; animation-delay:.12s; }
+.product-assembly--live .assembly-bay--3 { --assembly-x:-12px; animation-delay:.24s; }
+.product-assembly--live .assembly-bay--4 { --assembly-y:12px; animation-delay:.36s; }
+.product-assembly--live .assembly-service { animation-delay:.48s; }
+@keyframes assemble-in { from { opacity:.3; transform:translate(var(--assembly-x,0),var(--assembly-y,0)); } to { opacity:1; transform:none; } }
+@media screen and (min-width:831px) and (max-height:850px) {
+  main:has(.product-assembly--live) { padding-top:14px; }
+  .product-assembly--live { padding:18px 22px; }
+  .product-assembly--live .assembly-heading { margin-bottom:12px; }
+  .product-assembly--live .assembly-heading h1 { font-size:clamp(34px,4vw,50px); }
+  .product-assembly--live .assembly-grid { gap:8px 18px; }
+  .product-assembly--live .assembly-bay { padding:8px; }
+  .product-assembly--live .assembly-bay ul { gap:5px; }
+  .product-assembly--live .assembly-bay:is(.assembly-bay--1,.assembly-bay--3) li > a { grid-template-columns:58px minmax(0,1fr); }
+  .product-assembly--live .assembly-bay:is(.assembly-bay--1,.assembly-bay--3)::after { width:19px; }
+  .product-assembly--live .assembly-bay--2::after, .product-assembly--live .assembly-bay--4::before { height:9px; }
+  .product-assembly--live .assembly-bay:is(.assembly-bay--2,.assembly-bay--4) .artifact-art { max-height:47px; }
+  .product-assembly--live .assembly-service { padding:12px; }
+}
+@media screen and (max-width:1000px) {
+  .kit-gallery--wide { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media screen and (max-width:830px) {
+  .assembly-grid { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-areas:"service service" "brief proof" "build build" "operate operate"; gap:12px; }
+  .assembly-bay::before, .assembly-bay::after { display:none; }
+}
+@media screen and (max-width:640px) {
+  .kit-gallery, .kit-gallery--wide { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .kit-art { min-height:0; }
+  .kit-piece-copy { padding:8px; }
+  .kit-piece-copy > strong { font-size:15px; }
+  .kit-piece-copy p { font-size:13px; }
+  .assembly-grid { grid-template-columns:minmax(0,1fr); grid-template-areas:"service" "brief" "build" "proof" "operate"; }
+  .assembly-bay ul, .assembly-bay:is(.assembly-bay--1,.assembly-bay--3) ul { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .assembly-bay:is(.assembly-bay--1,.assembly-bay--3) li > :is(a,div) { grid-template-columns:minmax(0,1fr); }
+  .assembly-circuit { grid-template-columns:minmax(0,1fr); gap:3px; }
+  .assembly-circuit > span { transform:rotate(90deg); justify-self:center; }
+}
 .table-wrap { max-width: 100%; overflow-x: auto; margin: 28px 0; }
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
 th, td { padding: 20px 16px; border-bottom: 1px solid var(--cp-border); text-align: left; vertical-align: top; }
@@ -402,7 +558,7 @@ footer { display: flex; justify-content: space-between; gap: 30px; max-width: 16
   .pick strong { font-size: 11px; }
   .pick small { font-size: 9px; }
   .pick .check { width: 19px; height: 19px; line-height: 19px; font-size: 12px; right: 6px; top: 6px; }
-  .answer-grid { grid-template-columns: 1fr; gap: 12px; }
+  .answer-grid, .guide-roles { grid-template-columns: 1fr; gap: 12px; }
   .guide-grid { grid-template-columns: 1fr; gap: 16px; }
   .panel, .mission-box { padding: 24px 20px; border-radius: 16px; }
   .guide-grid h2 { font-size: 26px; }
@@ -552,6 +708,30 @@ footer { display: flex; justify-content: space-between; gap: 30px; max-width: 16
   body[data-print="guide"] h2 { font-size: 16pt; }
   body[data-print="guide"] .guide-grid p, body[data-print="guide"] .guide-grid li { font-size: 10pt; }
   body[data-print="guide"] .guide-grid li { margin-bottom: 2mm; }
+  body[data-print="guide"] .guide-phase { break-inside: auto; }
+  body[data-print="guide"] .guide-phase h3 { font-size: 15pt; break-after: avoid; }
+  body[data-print="guide"] .phase-issues { font-size: 10pt; }
+  body[data-print="guide"] .guide-roles { display: block; margin-bottom: 2mm; }
+  body[data-print="guide"] .guide-roles > div { padding: 1mm 2mm; break-inside: avoid; }
+  body[data-print="guide"] .project-kit { margin:3mm 0 0; padding:3mm; border-radius:2mm; background:var(--cp-bg); break-inside:avoid; font-size:9pt; }
+  body[data-print="guide"] .kit-heading { margin-bottom:2mm; padding-bottom:2mm; }
+  body[data-print="guide"] .kit-heading h4 { font-size:13pt; margin-top:1mm; }
+  body[data-print="guide"] .kit-gallery { gap:2mm; }
+  body[data-print="guide"] .kit-art { min-height:0; padding:0; }
+  body[data-print="guide"] .kit-art svg { max-height:23mm; }
+  body[data-print="guide"] .kit-piece-copy { padding:2mm; }
+  body[data-print="guide"] .kit-piece-copy > strong { font-size:10pt; }
+  body[data-print="guide"] :is(.kit-piece-copy p,.kit-maker) { font-size:8pt; margin-top:1mm; }
+  body[data-print="guide"] .project-kit .tech-label { font-size:7pt; }
+  body[data-print="guide"] .kit-handoff { margin-top:2mm; }
+  body[data-print="guide"] .product-assembly { break-inside:avoid; padding:3mm; margin:3mm 0; }
+  body[data-print="guide"] .assembly-grid { gap:2mm 3mm; }
+  body[data-print="guide"] .assembly-bay { padding:2mm; }
+  body[data-print="guide"] .assembly-bay li > div { font-size:8pt; padding:1mm; }
+  body[data-print="guide"] .assembly-bay .artifact-art { max-height:9mm; }
+  body[data-print="guide"] .assembly-bay:is(.assembly-bay--1,.assembly-bay--3) li > div { grid-template-columns:15mm minmax(0,1fr); }
+  body[data-print="guide"] .assembly-bay::before, body[data-print="guide"] .assembly-bay::after { display:none; }
+  body[data-print="guide"] .assembly-heading h2 { font-size:18pt; }
   body[data-print="guide"] .table-wrap { overflow: visible; }
   body[data-print="guide"] th, body[data-print="guide"] td { font-size: 9pt; padding: 3mm; }
   body[data-print="guide"] tr { break-inside: avoid; }
@@ -560,8 +740,6 @@ footer { display: flex; justify-content: space-between; gap: 30px; max-width: 16
 </style>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-window.PHASES = Object.freeze(["Comprendre", "Construire", "Tester et protéger", "Déployer et améliorer"]);
-
 window.METIERS = [
   {id:"conseil",name:"Besoink",job:"Consultant·e numérique",mission:"J’aide une organisation à clarifier ses besoins et à choisir des solutions adaptées.",limit:"Les personnes concernées connaissent leur travail mieux que moi."},
   {id:"projet",name:"Coordina",job:"Chef·fe de projet",mission:"J’organise le travail d’une équipe et je l’aide à tenir ses engagements.",limit:"Je coordonne les spécialistes sans me substituer à eux."},
@@ -581,125 +759,92 @@ window.METIERS = [
   {id:"formation",name:"Formalia",job:"Formateur·rice numérique",mission:"J’aide des personnes à apprendre à utiliser des outils numériques de façon autonome.",limit:"Montrer un outil ne suffit pas : il faut que les personnes puissent s’exercer."}
 ];
 
-window.MANCHES = [
+window.PHASES = Object.freeze([
   {
-    phase:"Comprendre", title:"« Il nous faut une IA ! »",
-    story:"Vous travaillez chez Déclic Numérique. Votre client, Atelier Nova, aimerait un assistant IA : ses équipes perdent du temps à retrouver leurs procédures. Les bureaux et les ateliers ne citent pas les mêmes difficultés. La direction attend une proposition vendredi.",
-    question:"Avant de promettre un outil, qui mobilisez-vous et que lui demandez-vous ?",
+    title:"Comprendre",
+    story:"Atelier Nova veut faciliter l’accès de ses équipes à leurs informations de travail. Le client envisage un assistant IA, mais aucune solution n’a encore été choisie.",
+    issues:[
+      "Quel problème faut-il résoudre, et pour qui ?",
+      "Comment les équipes s’y prennent-elles aujourd’hui ?",
+      "Par quoi commence-t-on, et comment saura-t-on que c’est mieux ?"
+    ],
     answers:{
-      conseil:"Besoink suit une recherche réelle avec les salariés pour distinguer, par exemple, une procédure introuvable d’une procédure mal expliquée.",
-      projet:"Coordina fixe le périmètre de la première proposition, cale les échanges avec les ateliers et répartit le travail d’ici vendredi."
+      conseil:"Un consultant numérique aide à comprendre le besoin et le problème métier avant de définir une solution numérique. Ici, il suit une recherche réelle avec les salariés pour distinguer, par exemple, une procédure introuvable d’une procédure mal expliquée.",
+      ux:"Le designer UX/UI observe le travail réel pour concevoir un outil adapté aux personnes. Ici, il note à quel moment les salariés cherchent une consigne, de quel poste ils partent et ce qui les fait hésiter.",
+      projet:"Le chef de projet organise le travail et coordonne les décisions avec le client. Ici, il organise les échanges et convient avec le client de ce que la première version doit couvrir ou laisser de côté."
     },
-    also:{analyse:"Si la classe propose de mesurer la situation de départ, Statistix aide à choisir une mesure simple, comme le temps passé à retrouver une procédure."},
-    debrief:"Le client exprime une demande d’outil. L’équipe doit d’abord comprendre le problème de travail à résoudre.",
-    prompt:"Quelle observation pourrait vous faire choisir une solution plus simple qu’un assistant IA ?"
+    delivery:{
+      title:"Le projet prend forme",
+      handoff:"Les usages observés aident l’équipe à définir une première version avec le client."
+    },
+    debrief:"Comprendre le problème ne veut pas encore dire choisir l’IA.",
+    prompt:"Que faudrait-il avoir compris avant de recommander l’IA ?"
   },
   {
-    phase:"Comprendre", title:"« Où est la preuve ? »",
-    story:"Deux salariés essaient une maquette qui simule l’assistant. L’un voit une réponse mais ne retrouve pas le document cité. L’autre navigue au clavier et s’arrête avant d’avoir pu poser sa question.",
-    question:"À qui confieriez-vous la maquette, et que voudriez-vous voir au prochain essai ?",
-    answers:{ux:"Pixelune reprend la maquette puis observe les salariés : peuvent-ils poser une question au clavier et ouvrir la source sans aide ?"},
-    also:{test:"Bugolux peut transformer ces deux difficultés en cas d’essai à rejouer sur l’application une fois construite."},
-    debrief:"Ce n’est pas parce qu’un écran paraît clair à son équipe qu’il l’est pour les personnes qui s’en servent.",
-    prompt:"Qu’est-ce qu’un salarié doit pouvoir vérifier sans demander de l’aide ?"
+    title:"Construire",
+    story:"Le besoin est clarifié. L’équipe prépare une première version de l’assistant pour qu’un salarié puisse poser une question et retrouver l’information qui justifie la réponse.",
+    issues:[
+      "Que doit permettre la première version ?",
+      "Sur quelles informations peut-elle s’appuyer, et lesquelles faut-il écarter ?",
+      "Que doit faire l’assistant s’il n’a pas de quoi répondre ?"
+    ],
+    answers:{
+      architecture:"L’architecte de solution définit comment les parties d’un service s’assemblent. Ici, il prévoit les liens entre l’application, les documents et le modèle d’IA, ainsi que l’endroit où contrôler les accès.",
+      data:"L’ingénieur des données prépare des sources fiables pour les outils. Ici, il organise les documents, écarte les versions périmées et demande au client de valider les sources.",
+      vieprivee:"Le délégué à la protection des données conseille sur l’usage des informations personnelles. Ici, il aide à décider quelles données sont nécessaires et recommande d’écarter le reste.",
+      dev:"Le développeur écrit le code de l’application. Ici, il permet au salarié de poser une question, de lire la réponse et d’ouvrir le document cité.",
+      ia:"L’ingénieur IA choisit et adapte les techniques d’IA à la tâche. Ici, il décide comment le modèle reçoit les passages utiles et reconnaît quand ils ne suffisent pas pour répondre."
+    },
+    delivery:{
+      title:"De la conception à la première version",
+      handoff:"L’équipe assemble l’écran, les sources et les règles de réponse suivant le plan de l’architecte."
+    },
+    debrief:"L’écran, l’application, les documents et le modèle ont chacun une fonction.",
+    prompt:"Si les documents ne suffisent pas, que devrait dire l’assistant ?"
   },
   {
-    phase:"Construire", title:"Deux espaces, un seul assistant",
-    story:"Atelier Nova conserve ses procédures dans deux espaces : les consignes générales et les dossiers réservés à certains salariés. Le client veut un seul point d’entrée, sans recopier tous ses documents ni changer les droits existants.",
-    question:"Qui associeriez-vous avant d’assembler la solution, et que doivent-ils décider ensemble ?",
+    title:"Tester et protéger",
+    story:"La première version est prête à être essayée. Avant de l’ouvrir à tous, Atelier Nova veut savoir si les réponses sont fiables et si les informations restent protégées.",
+    issues:[
+      "Un salarié peut-il faire ce dont il a besoin sans aide ?",
+      "Peut-il vérifier que la réponse est juste ?",
+      "Quel problème de protection nous ferait reporter l’ouverture ?"
+    ],
     answers:{
-      architecture:"ArchiSol décide comment relier l’application aux deux espaces sans dupliquer tous les fichiers, puis définit où contrôler les droits.",
-      cyber:"Cyberisson traduit les droits du client en exigences de protection : par exemple, un document réservé ne doit pas parvenir à l’assistant pour un compte non autorisé."
+      test:"Le testeur logiciel compare ce que fait l’outil avec ce qui est attendu. Ici, il vérifie qu’un salarié peut poser une question et ouvrir la source au clavier, puis compare les réponses aux résultats attendus par le client.",
+      cyber:"L’ingénieur cybersécurité protège les services et les informations. Ici, il vérifie que les règles d’accès sont appliquées et coordonne les corrections si une protection ne tient pas.",
+      pentest:"Le pentesteur évalue la solidité des protections dans un cadre autorisé. Ici, il mène une vérification indépendante et communique ses constats avant la décision d’ouverture."
     },
-    also:{cloud:"Nimbus vérifie que l’hébergement envisagé permet les connexions prévues.",reseau:"Connectik vérifie que les postes des ateliers peuvent joindre le service."},
-    debrief:"La protection des informations se prévoit au moment des choix techniques, même si on la vérifie plus tard.",
-    prompt:"Qu’est-ce qui pourrait mal se passer si on copiait tous les documents au même endroit ?"
+    delivery:{
+      title:"Les preuves avant l’ouverture",
+      handoff:"Le client décide d’ouvrir d’après les essais ; si un problème grave demeure, l’équipe corrige et teste de nouveau."
+    },
+    debrief:"Un outil peut être facile à utiliser, mais donner une réponse fausse ou montrer une information interdite. Il faut vérifier les trois points.",
+    prompt:"Qu’est-ce qui vous ferait conseiller au client de reporter le lancement ?"
   },
   {
-    phase:"Construire", title:"Trois procédures, une seule à jour",
-    story:"Dans le lot de fichiers reçu, trois procédures portent le même nom. Un tableau joint contient aussi les numéros personnels de salariés. L’assistant n’a encore reçu aucun document.",
-    question:"Qui mobilisez-vous avant d’utiliser ce lot, et que lui faites-vous examiner ?",
+    title:"Déployer et améliorer",
+    story:"Le client décide d’ouvrir l’assistant à ses équipes. Il faut le rendre disponible, accompagner les salariés et vérifier dans la durée qu’il leur est utile.",
+    issues:[
+      "Comment mettre l’outil à disposition et aider les équipes à démarrer ?",
+      "Si quelqu’un ne peut pas l’utiliser, que faut-il savoir avant de passer le relais ?",
+      "Qu’est-ce qui montrera que le problème de départ a vraiment diminué ?"
+    ],
     answers:{
-      data:"Datapoulpe repère les versions en double, demande au client laquelle fait foi et prépare un lot où seule la version validée est utilisée.",
-      vieprivee:"Privacius demande si les numéros personnels sont nécessaires au service et conseille de les écarter si ce n’est pas le cas."
+      cloud:"L’ingénieur cloud / DevOps met les applications en ligne et veille à leur disponibilité. Ici, il déploie la version validée et surveille le fonctionnement du service.",
+      formation:"Le formateur numérique aide les salariés à devenir autonomes avec un outil. Ici, il propose des exercices pour poser des questions et vérifier les sources des réponses.",
+      support:"Le technicien support aide les utilisateurs qui rencontrent une difficulté. Ici, il recueille ce qui s’est passé, aide si possible et transmet le problème au bon spécialiste.",
+      reseau:"Le technicien systèmes et réseaux diagnostique les problèmes liés aux postes et aux connexions. Ici, si un atelier n’arrive pas à ouvrir le service, il vérifie ses postes et son réseau.",
+      analyse:"Le data analyst interprète les chiffres et les retours pour aider l’équipe à décider. Ici, il compare le temps nécessaire pour retrouver la bonne procédure avant et après le lancement, pour une même tâche."
     },
-    also:{cyber:"Cyberisson peut conseiller comment protéger les fichiers qui doivent rester réservés après le tri."},
-    debrief:"La version officielle se décide avec le client. Le fait qu’un document soit disponible ne veut pas dire qu’il est utile ou approprié.",
-    prompt:"Si personne n’est sûr de la version en vigueur, que doit faire l’équipe de ce document ?"
-  },
-  {
-    phase:"Construire", title:"Le premier essai, de bout en bout",
-    story:"La maquette et les documents validés sont prêts. Atelier Nova veut essayer deux questions : une dont la réponse se trouve dans une procédure, et une à laquelle aucun document ne répond. La maquette ne traite pas de vraies questions.",
-    question:"Qui faut-il réunir pour que les salariés puissent faire l’essai ? Que prend en charge chacun ?",
-    answers:{
-      dev:"Devotron rend l’écran utilisable : le salarié peut envoyer sa question, lire la réponse et ouvrir le document cité.",
-      ia:"InnovIAc compare des façons de retrouver les passages pertinents et de faire répondre le modèle avec ces extraits, sans inventer quand aucun passage ne suffit."
+    delivery:{
+      title:"Un service disponible et suivi",
+      handoff:"Le support oriente les incidents ; la mesure avant/après guide les améliorations."
     },
-    also:{data:"Datapoulpe fournit les documents validés dans un format que le service peut utiliser.",ux:"Pixelune contrôle que l’application reprend le parcours essayé sur la maquette."},
-    debrief:"Faire marcher l’application et déterminer sur quoi repose la réponse de l’IA sont deux contributions différentes.",
-    prompt:"Que devrait afficher l’application si les documents ne permettent pas de répondre ?"
-  },
-  {
-    phase:"Tester et protéger", title:"La source est bonne. La réponse, non.",
-    story:"Pendant le pilote, une salariée ouvre bien le document cité : il s’agit de la version officielle. Pourtant, l’assistant ajoute une étape absente de la procédure. Avec la même question, un collègue obtient la bonne réponse.",
-    question:"Qui doit reprendre ce problème, et dans quel ordre ?",
-    answers:{
-      test:"Bugolux refait l’essai dans les mêmes conditions, consigne les écarts entre les réponses et fait confirmer par le client ce qui est attendu.",
-      ia:"Sur les essais de Bugolux, InnovIAc vérifie quels extraits sont réellement transmis au modèle. Selon le résultat, il ajuste la recherche de passages ou la manière dont le modèle répond, puis demande un nouvel essai."
-    },
-    also:{data:"Datapoulpe intervient si l’enquête montre qu’une ancienne version arrive au modèle malgré la bonne référence affichée. La source visible seule ne le prouve pas."},
-    debrief:"Une citation correcte ne garantit pas une réponse correcte. Enquêtez d’abord, corrigez la bonne cause, puis testez à nouveau.",
-    prompt:"Quel résultat au prochain essai vous montrerait que le problème est réglé ?"
-  },
-  {
-    phase:"Tester et protéger", title:"Le lancement peut attendre",
-    story:"Un compte de l’atelier reçoit un résumé d’une note réservée à la direction. Le client veut ouvrir le service demain. Il accepte qu’une personne indépendante évalue les protections dans un cadre défini avant l’ouverture.",
-    question:"Qui mobilisez-vous avant de recommander l’ouverture, et pourquoi ne confieriez-vous pas la même tâche aux deux ?",
-    answers:{
-      cyber:"Cyberisson recommande de reporter l’ouverture le temps d’établir ce qui a été exposé et de rétablir les protections avec l’équipe.",
-      pentest:"Faillelinx réalise une évaluation indépendante des protections, dans le périmètre autorisé, et transmet ses constats à l’équipe avant la décision d’ouverture."
-    },
-    also:{dev:"Devotron met en œuvre la correction si le problème vient d’un contrôle dans l’application.",vieprivee:"Privacius conseille le client sur les suites si des données personnelles ont été exposées."},
-    debrief:"Un problème de droits se règle par des protections vérifiables, pas en demandant à l’IA de garder un secret. Le client décide de l’ouverture après les vérifications.",
-    prompt:"Qu’aimeriez-vous voir vérifié avant de conseiller au client d’ouvrir ?"
-  },
-  {
-    phase:"Déployer et améliorer", title:"Lundi, place aux équipes",
-    story:"Les essais sont validés et le client autorise l’ouverture lundi. Jusqu’ici, l’assistant n’a tourné que dans un espace d’essai. Deux équipes de salariés découvrent l’outil et souhaitent s’exercer avant de l’utiliser seules.",
-    question:"Qui associez-vous pour que la mise en service soit réussie, et qu’attendez-vous de chacun ?",
-    answers:{
-      cloud:"Nimbus met en service la version validée, surveille son démarrage et prévoit un retour à l’état précédent si la mise en ligne échoue.",
-      formation:"Formalia accompagne les premiers essais réels : les salariés s’exercent à retrouver une procédure, ouvrir sa source et reconnaître quand il faut demander de l’aide."
-    },
-    also:{projet:"Coordina synchronise l’ouverture avec le client et s’assure que les personnes concernées sont prévenues.",reseau:"Connectik vérifie l’accès depuis les postes des ateliers si leurs conditions diffèrent de celles du pilote."},
-    debrief:"Un service disponible n’est pas encore un service que les salariés savent utiliser.",
-    prompt:"Quelle tâche demanderiez-vous à un salarié de faire seul à la fin de la prise en main ?"
-  },
-  {
-    phase:"Déployer et améliorer", title:"Un atelier décroche",
-    story:"Mardi matin, plusieurs postes d’un atelier n’arrivent même pas à ouvrir l’assistant. Dans les bureaux, la même adresse s’ouvre normalement. Une salariée appelle Déclic Numérique.",
-    question:"Qui prend l’appel ? À qui passeriez-vous le relais, et avec quels éléments ?",
-    answers:{
-      support:"Helpotron recueille le message affiché, l’heure et la liste des postes concernés, puis transmet un signalement exploitable.",
-      reseau:"Connectik compare les postes et les connexions de l’atelier avec ceux des bureaux pour vérifier si la panne est locale."
-    },
-    also:{cloud:"Nimbus confirme que le service central est disponible si le diagnostic le demande."},
-    debrief:"Quand la page ne s’ouvre pas dans un seul atelier, il faut localiser la panne avant de toucher à l’IA.",
-    prompt:"Quelle information de plus rendrait le passage de relais vraiment utile ?"
-  },
-  {
-    phase:"Déployer et améliorer", title:"Beaucoup de questions. Est-ce un succès ?",
-    story:"Un mois plus tard, le nombre de questions a doublé. Les salariés disent pourtant parfois reformuler plusieurs fois sans trouver de réponse. Une procédure officielle vient aussi d’être remplacée.",
-    question:"Qui mobilisez-vous pour décider de la suite, plutôt que de présenter seulement le chiffre des questions ?",
-    answers:{
-      analyse:"Statistix distingue le volume d’usage du résultat utile. Il compare le temps de recherche et la part de recherches abouties, en croisant ces mesures avec des retours de salariés.",
-      data:"Datapoulpe remplace l’ancienne procédure dans les sources du service et vérifie que le document diffusé est bien celui validé par le client."
-    },
-    also:{test:"Bugolux rejoue les questions liées à la procédure et contrôle la réponse ainsi que le document cité.",support:"Helpotron apporte les problèmes récurrents signalés par les salariés.",projet:"Coordina aide le client à choisir quoi améliorer d’abord à partir de ces observations."},
-    debrief:"Doubler le nombre de questions ne prouve pas qu’on aide mieux. On mesure le résultat et l’on entretient le service.",
-    prompt:"Quel résultat vous ferait dire que l’assistant fait vraiment gagner du temps ?"
+    debrief:"Le modèle génère une réponse. Le service, lui, doit rester disponible, compris et utile.",
+    prompt:"Quel signe montrerait que l’assistant fait vraiment gagner du temps ?"
   }
-];
+]);
 
 });
 </script>
@@ -724,8 +869,87 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("DOMContentLoaded", () => {
 (() => {
   "use strict";
+  const r = (x,y,w,h,style="paper",radius=5) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${radius}" class="${style}"/>`;
+  const p = (d,style="line") => `<path d="${d}" class="${style}"/>`;
+  const dot = (x,y,radius,style="blue") => `<circle cx="${x}" cy="${y}" r="${radius}" class="${style}"/>`;
+  const t = (x,y,text,style="label") => `<text x="${x}" y="${y}" class="${style}">${text}</text>`;
+  const lines = (x,y,widths,step=9) => widths.map((w,i)=>r(x,y+i*step,w,3,"ghost",1)).join("");
+  const tick = (x,y) => p(`M${x} ${y}l3 3 6-7`,"ink-line");
+  const link = (x,y) => p(`M${x} ${y}h13m-4-4 4 4-4 4`);
+  const panel = (x,y,w,h) => r(x+4,y+5,w,h,"shadow")+r(x,y,w,h);
+  const book = (x,y) => p(`M${x} ${y}c19-8 35-7 54 1 19-8 35-9 54-1v49c-19-8-35-7-54 1-19-8-35-9-54-1z`,"paper");
+
+  const drawings = {
+    conseil: () => panel(49,12,142,102)+r(49,12,142,29,"blue",5)+t(61,30,"BESOIN","white-label")+
+      t(61,58,"ATELIER NOVA")+lines(61,66,[65,55,48])+dot(155,76,19,"wash")+dot(155,76,12,"paper")+dot(155,76,4)+p("M155 76l18-18"),
+    ux: () => panel(34,20,172,87)+r(44,30,57,67,"wash")+dot(72,52,10,"blue")+p("M51 83c2-15 40-15 43 0v7H51z","blue")+
+      t(112,49,"LEÏLA","big-label")+t(112,66,"ATELIER")+lines(112,77,[74,60]),
+    projet: () => panel(26,22,187,82)+t(39,44,"JALONS DU PROJET")+p("M42 70h156")+
+      [52,114,181].map(x=>dot(x,70,6)).join("")+t(37,89,"CADRER")+t(96,89,"ESSAYER")+t(159,89,"OUVRIR"),
+    architecture: () => r(18,18,204,92,"frame")+r(28,32,49,26)+r(95,32,49,26,"wash")+r(163,32,49,26)+
+      t(37,48,"ÉCRAN")+t(106,48,"APP")+t(180,48,"IA")+link(79,45)+link(147,45)+r(92,77,55,21)+
+      t(102,90,"DOCS")+p("M119 77V60m-4 4 4-4 4 4"),
+    data: () => r(47,24,107,73,"shadow")+p("M51 26h36l9 9h70v59H51z","wash")+
+      p("M61 35h34l9 9h69v58H61z","paper")+p("M75 48h32l8 9h69v50H75z","paper")+
+      t(86,78,"PROCÉDURES")+t(86,95,"VERSION 03")+dot(170,91,9)+p("M166 90l3 3 5-6","white-line"),
+    vieprivee: () => panel(42,14,156,97)+t(55,37,"DONNÉES PERSONNELLES")+
+      r(55,51,60,44,"wash")+r(125,51,60,44,"frame")+t(63,68,"GARDER")+t(132,68,"ÉCARTER")+
+      p("M74 81l5 4 9-9")+p("M149 77l10 10m0-10-10 10"),
+    dev: () => panel(28,12,184,100)+r(28,12,184,21,"blue",5)+dot(40,23,2,"white")+dot(48,23,2,"white")+dot(56,23,2,"white")+
+      t(66,26,"ASSISTANT ATELIER","white-label")+r(96,43,105,14,"wash")+t(105,53,"QUELLE CONSIGNE ?")+
+      lines(40,67,[110,90])+r(40,88,68,14,"wash")+t(48,98,"SOURCE · V3"),
+    ia: () => r(76,15,88,28,"wash")+t(103,32,"SOURCE ?")+p("M120 43v14H64v13m56-13h56v13")+
+      t(41,63,"OUI")+t(183,63,"NON")+r(22,70,83,29)+r(135,70,83,29,"frame")+t(39,88,"RÉPONDRE")+t(149,88,"S’ABSTENIR"),
+    test: () => panel(51,16,134,96)+r(91,10,54,13,"blue")+t(66,41,"CARNET D’ESSAIS")+
+      ["CLAVIER","SOURCE","RÉPONSE"].map((label,i)=>r(66,50+i*16,10,10,"wash",2)+tick(67,55+i*16)+t(83,58+i*16,label)).join(""),
+    cyber: () => panel(34,16,172,96)+t(48,37,"DROITS D’ACCÈS")+t(112,56,"ATELIER")+t(154,56,"RÉSERVÉ")+
+      p("M48 62h146m-146 17h146m-146 17h146m61-34v34m40-34v34","thin")+
+      t(48,74,"ÉQUIPE A")+t(48,91,"ÉQUIPE B")+tick(122,70)+tick(122,87)+tick(166,70)+p("M166 84l7 7m0-7-7 7"),
+    pentest: () => panel(53,12,134,100)+r(53,12,134,22,"wash")+t(65,27,"TEST AUTORISÉ")+t(65,51,"CONSTATS")+lines(65,59,[74,59,48])+
+      dot(157,82,18,"wash")+dot(157,82,12,"paper")+p("M151 83l4 4 8-9"),
+    cloud: () => r(43,15,129,86,"shadow")+[24,50,76].map(y=>r(51,y,112,19)+dot(62,y+9,3)+lines(76,y+8,[52])).join("")+
+      r(142,78,67,24,"blue")+t(152,94,"EN LIGNE","white-label"),
+    formation: () => book(60,40)+p("M114 41v50")+t(69,54,"1 · POSER")+t(122,54,"2 · VÉRIFIER")+
+      lines(69,63,[31,24])+lines(122,63,[34,30])+r(80,21,80,13,"wash")+t(90,30,"PREMIERS PAS"),
+    support: () => p("M33 27h174v24a12 12 0 0 0 0 24v24H33V75a12 12 0 0 0 0-24z","paper")+
+      t(51,47,"ASSISTANCE")+t(51,65,"ACCÈS ATELIER","big-label")+lines(51,76,[74,62])+
+      p("M152 37v52","dash")+t(161,60,"TICKET")+t(165,76,"014"),
+    reseau: () => r(89,15,62,28,"wash")+t(99,32,"PASSERELLE")+p("M120 43v17H56v16m64-16h64v16")+
+      r(23,76,67,28)+r(151,76,67,28)+t(34,93,"BUREAU")+t(162,93,"ATELIER")+dot(206,82,4)+r(170,46,43,15,"wash")+t(177,56,"À VOIR"),
+    analyse: () => panel(42,15,156,95)+t(54,34,"TEMPS DE RECHERCHE")+t(160,34,"EX.")+
+      p("M65 47v41h111","thin")+r(87,48,29,39,"wash",2)+r(137,67,29,20,"blue",2)+t(86,101,"AVANT")+t(136,101,"APRÈS")
+  };
+
+  window.PROJECT_ARTIFACTS = Object.freeze({
+    conseil:{title:"Expression du besoin",caption:"Retrouver la procédure en vigueur, plus vite."},
+    ux:{title:"Fiche persona",caption:"Leïla, profil fictif : repérer la bonne consigne."},
+    projet:{title:"Plan projet",caption:"Fixer le périmètre et les jalons."},
+    architecture:{title:"Schéma d’architecture",caption:"Relier l’écran, l’application, les sources et l’IA."},
+    data:{title:"Catalogue des sources",caption:"Lister les documents validés et leur version."},
+    vieprivee:{title:"Fiche données personnelles",caption:"Indiquer ce qu’on peut garder ou doit écarter."},
+    dev:{title:"Interface fonctionnelle",caption:"Poser une question, lire la réponse et sa source."},
+    ia:{title:"Règles de réponse",caption:"Définir quand répondre et quand s’abstenir."},
+    test:{title:"Carnet d’essais",caption:"Vérifier le parcours, la source et la réponse."},
+    cyber:{title:"Matrice des droits",caption:"Montrer qui peut consulter quels documents."},
+    pentest:{title:"Rapport de vérification",caption:"Consigner les constats du test autorisé."},
+    cloud:{title:"Service mis en ligne",caption:"Rendre la version validée disponible."},
+    formation:{title:"Guide de prise en main",caption:"S’exercer à poser une question et vérifier une source."},
+    support:{title:"Ticket de support",caption:"Noter le problème et le transmettre."},
+    reseau:{title:"Diagnostic réseau",caption:"Localiser ce qui empêche un poste de se connecter."},
+    analyse:{title:"Tableau de suivi",caption:"Comparer le temps pour trouver la bonne procédure."}
+  });
+
+  window.renderArtifact = id => `<svg class="artifact-art" viewBox="0 0 240 126" aria-hidden="true" focusable="false">${drawings[id]()}</svg>`;
+})();
+
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+(() => {
+  "use strict";
   window.createFresqueGame = ({ roles, rounds, getStorage, onStorageError }) => {
-    const key = "fresque-metiers-partie-v2";
+    const key = "fresque-metiers-partie-v4";
     const roleIds = roles.map(item => item.id);
     const validRole = id => roleIds.includes(id);
     const order = [...roleIds];
@@ -784,8 +1008,8 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("DOMContentLoaded", () => {
 (() => {
   "use strict";
-  const rounds = window.MANCHES;
-  const phases = window.PHASES;
+  const rounds = window.PHASES;
+  const phases = rounds.map(item => item.title);
   const game = window.createFresqueGame({
     roles: window.METIERS, rounds,
     getStorage: () => window.sessionStorage,
@@ -808,7 +1032,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const escape = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
   const art = (id, decorative = true) => window.renderCreature(id, decorative);
   const button = (text, action, primary = false) => `<button class="button${primary ? " primary" : ""}" data-action="${action}">${text}</button>`;
-  const previous = () => `<button class="button" data-action="previous"${currentRound===0?" disabled":""}>← Situation précédente</button>`;
+  const previous = () => `<button class="button" data-action="previous"${currentRound===0?" disabled":""}>← Phase précédente</button>`;
+  const issuesList = item => `<ul class="phase-issues">${item.issues.map(issue=>`<li>${issue}</li>`).join("")}</ul>`;
 
   function card(item, interactive = true) {
     const tag = interactive ? "button" : "article";
@@ -828,7 +1053,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <h1>L’IA ne se<br>construit pas<br><span class="accent">toute seule.</span></h1>
       <p class="lead hero-lead">Un client. Un assistant à créer. Et toute une équipe derrière. Incarnez un métier, écoutez l’histoire et <strong>levez votre carte au bon moment.</strong></p>
       <div class="actions"><a class="button primary" href="${resume < 0 ? "#bilan" : `#jeu/${resume+1}`}">${resume < 0 ? "Voir le bilan" : resume > 0 ? "Reprendre la mission" : "À vous de jouer"} <span aria-hidden="true">↗</span></a><a class="button" href="#cartes">Rencontrer l’équipe</a>${answers.some(item=>item.revealed || item.selected.size) ? button("Nouvelle partie","restart") : ""}</div>
-      <ul class="facts"><li><strong>16</strong>métiers à incarner</li><li><strong>10</strong>situations à résoudre</li><li><strong>40 min</strong>pour jouer ensemble</li></ul></div>
+      <ul class="facts"><li><strong>16</strong>métiers à incarner</li><li><strong>${rounds.length}</strong>phases à jouer</li><li><strong>30 min</strong>environ, en classe</li></ul></div>
       <div class="hero-stage character-stage" aria-label="ArchiSol, InnovIAc et Cyberisson, trois talents de votre équipe">
         <div class="character-halo" aria-hidden="true"></div>
         <div class="hero-sprite one">${art("architecture",false)}</div><div class="hero-sprite two">${art("ia",false)}</div><div class="hero-sprite three">${art("cyber",false)}</div>
@@ -839,7 +1064,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="cast-strip">${["dev","data","pentest","ux"].map(id=>{const item=role(id);return `<a class="cast-preview-card" href="#cartes" aria-label="Découvrir ${item.name}, ${item.job}"><span class="cast-art">${art(id)}</span><span class="cast-name">${item.name}</span><span class="cast-job">${item.job}</span></a>`;}).join("")}</div></section>
       <section class="how" aria-label="Comment jouer">
       <article><b class="step">01</b><div><h3>Incarnez un métier</h3><p>Recevez une carte. Lisez le rôle de votre personnage.</p></div></article>
-      <article><b class="step">02</b><div><h3>Écoutez et levez la carte</h3><p>L’animateur raconte. Vous pensez intervenir ? Levez votre carte et dites pourquoi.</p></div></article>
+      <article><b class="step">02</b><div><h3>Composez l’équipe</h3><p>Discutez des questions de la phase. Votre métier peut aider ? Levez votre carte et dites comment.</p></div></article>
       <article><b class="step">03</b><div><h3>Comparez avec le corrigé</h3><p>Découvrez les métiers retenus et leur contribution. Une autre proposition peut se défendre si vous expliquez ce qu’elle apporte.</p></div></article></section>
       <section class="intro-strip"><span class="tech-label">Le brief client / Atelier Nova</span><p class="intro-quote">« Nos équipes passent leur temps à chercher leurs procédures. Aidez-nous à créer un assistant qui retrouve <strong>la bonne information</strong>, montre ses sources et respecte les accès de chacun. »</p><p class="intro-aside">Entreprise fictive. Les salariés participent au projet et valident les réponses liées à leur métier.</p></section>
       <div class="timeline-summary">${phases.map((phase,index)=>`<span class="phase">${String(index+1).padStart(2,"0")}<strong>${phase}</strong></span>`).join("")}</div>`;
@@ -847,7 +1072,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function catalog() {
     document.body.dataset.print = "cartes";
-    main.innerHTML = `<div class="page-heading"><div><span class="eyebrow">Dossier d’équipe / 16 profils</span><h1>Les talents<br>à la manœuvre.</h1><p>Des métiers réels, des noms pour les mémoriser. Les cartes décrivent les métiers ; à vous d’imaginer ce qu’ils feraient dans chaque situation.</p></div>
+    main.innerHTML = `<div class="page-heading"><div><span class="eyebrow">Dossier d’équipe / 16 profils</span><h1>Les talents<br>à la manœuvre.</h1><p>Des métiers réels, des noms pour les mémoriser. Les cartes décrivent les métiers ; à vous d’imaginer ce qu’ils feraient dans chaque phase.</p></div>
       <div class="actions">${button("Imprimer les 16 cartes","print-cards",true)}<a class="button" href="#jeu/1">Jouer →</a></div></div>
       <p class="notice">Une carte par élève. L’animateur raconte la mission ; chacun lève sa carte lorsque son métier intervient. À 32 élèves ? Imprimez un deuxième jeu et partagez les cartes.</p>
       <div class="toolbar no-print"><label for="search" class="small">Chercher un métier</label><input id="search" type="search" placeholder="Nom, métier, mission…" value="${escape(search)}"></div>
@@ -866,15 +1091,14 @@ document.addEventListener("DOMContentLoaded", () => {
   function round() {
     const item = rounds[currentRound];
     const state = answers[currentRound];
-    const activePhase = phases.indexOf(item.phase);
-    const progress = `<div class="round-meta"><span class="phase-name">Votre client : Atelier Nova</span><span>Situation ${currentRound+1} sur ${rounds.length}</span></div>
-      <div class="phase-track" aria-label="Progression de la mission">${phases.map((phase,index)=>`<div class="phase-point${index<activePhase?" past":""}${index===activePhase?" current":""}"${index===activePhase?' aria-current="step"':""}><span class="phase-dot"></span><span class="phase-label">${phase}</span></div>`).join("")}</div>`;
-    main.innerHTML = progress + (state.revealed ? solution(item,state) : `<section class="mission-layout" aria-label="Plateau de jeu, situation ${currentRound+1}">
+    const progress = `<div class="round-meta"><span class="phase-name">Votre client : Atelier Nova</span><span>Phase ${currentRound+1} sur ${rounds.length}</span></div>
+      <div class="phase-track" aria-label="Progression de la mission">${phases.map((phase,index)=>`<div class="phase-point${index<currentRound?" past":""}${index===currentRound?" current":""}"${index===currentRound?' aria-current="step"':""}><span class="phase-dot"></span><span class="phase-label">${phase}</span></div>`).join("")}</div>`;
+    main.innerHTML = progress + (state.revealed ? solution(item,state) : `<section class="mission-layout" aria-label="Plateau de jeu, phase ${currentRound+1}">
         <article class="briefing-panel" data-index="${String(currentRound+1).padStart(2,"0")}">
-          <div class="client-label"><span class="tech-label">Dans la vie du projet</span><span class="client-id"><strong>${item.phase}</strong></span></div>
+          <div class="client-label"><span class="tech-label">Votre mission</span></div>
           <h1 class="round-title">${item.title}</h1><p class="story">${item.story}</p>
-          <div class="question-block"><p class="question-label">La question / à vous de jouer</p><h2 class="question">${item.question}</h2>
-            <div class="briefing-footer"><span class="small">Lève ta carte et explique ce que tu ferais.</span>${button("Révéler les métiers →","reveal",true)}</div>
+          <div class="question-block"><h2 class="question">À prendre en compte</h2>${issuesList(item)}
+            <div class="briefing-footer"><span class="small">Proposez des métiers et expliquez ce qu’ils apporteraient.</span>${button("Révéler les métiers →","reveal",true)}</div>
           </div>
         </article>
         <section class="board-panel" aria-label="Plateau de jeu, cartes métiers">
@@ -888,52 +1112,111 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const proposalCount = count => `${count} proposition${count===1?"":"s"}`;
 
+  function projectKit(item,index,mode) {
+    const id = `livrables-${mode}-${index+1}`;
+    const heading = mode==="guide"?"h4":"h2";
+    const pieceIds = Object.keys(item.answers);
+    return `<section class="project-kit" aria-labelledby="${id}">
+      <header class="kit-heading">
+        <span class="tech-label">Dossier projet / ${String(index+1).padStart(2,"0")} · ${pieceIds.length} pièces</span>
+        <${heading} id="${id}"${mode==="jeu"?' tabindex="-1"':""}>${item.delivery.title}</${heading}>
+      </header>
+      <div class="kit-gallery${pieceIds.length>3?" kit-gallery--wide":""}">${pieceIds.map(id=>{
+        const piece=window.PROJECT_ARTIFACTS[id];
+        return `<article class="kit-piece" data-artifact-id="${id}"${mode==="jeu"?' tabindex="-1"':""}>
+          <div class="kit-art">${window.renderArtifact(id)}</div>
+          <div class="kit-piece-copy"><strong>${piece.title}</strong><span class="kit-maker">${role(id).job}</span><p>${piece.caption}</p></div>
+        </article>`;
+      }).join("")}</div>
+      <p class="kit-handoff"><strong>Passage de relais</strong> ${item.delivery.handoff}</p>
+    </section>`;
+  }
+
+  function productAssembly(mode) {
+    const heading=mode==="bilan"?"h1":"h2";
+    const purpose = ["Donne une cible au produit","Construit les briques","Confirme qu’on peut ouvrir","Fait vivre le service"];
+    const group = (item,i) => `<section class="assembly-bay assembly-bay--${i+1}" aria-labelledby="montage-${mode}-${i+1}">
+      <header><span class="assembly-index">0${i+1}</span><div><h3 id="montage-${mode}-${i+1}">${item.title}</h3><p>${purpose[i]}</p></div></header>
+      <ul>${Object.keys(item.answers).map(id=>{
+        const piece=window.PROJECT_ARTIFACTS[id];
+        const content=`<span class="assembly-thumb">${window.renderArtifact(id)}</span><span>${piece.title}</span>`;
+        return `<li data-assembly-part="${id}">${mode==="bilan"?`<a href="#jeu/${i+1}/livrable/${id}">${content}</a>`:`<div>${content}</div>`}</li>`;
+      }).join("")}</ul>
+    </section>`;
+    return `<section class="product-assembly${mode==="bilan"?" product-assembly--live":""}" aria-labelledby="produit-${mode}">
+      <header class="assembly-heading"><div><span class="tech-label">Atelier Nova / Vue d’assemblage</span>
+        <${heading} id="produit-${mode}">16 pièces, un service.</${heading}></div><p>Le modèle d’IA est une brique. Tout le reste lui permet de rendre un service.</p></header>
+      <div class="assembly-grid">
+        <figure class="assembly-service">
+          <figcaption class="tech-label">Service assemblé · Exemple fictif</figcaption>
+          <div class="assembly-browser">
+            <div class="assembly-window"><span aria-hidden="true">● ● ●</span><strong>Atelier Nova / Assistant des procédures</strong></div>
+            <p class="assembly-question">Où trouver la procédure de démarrage ?</p>
+            <p class="assembly-response">Dans le guide de l’atelier, rubrique « Démarrer le poste ».</p>
+            <p class="assembly-citation">Source · Guide de l’atelier · v3</p>
+          </div>
+          <div class="assembly-circuit" role="group" aria-label="L’écran transmet la question à l’application, qui envoie les extraits autorisés au modèle d’IA.">
+            <div><strong>Écran</strong><span>Question et réponse</span></div><span aria-hidden="true">→</span>
+            <div class="assembly-app"><strong>Application</strong><span>Vérifie les droits</span></div><span aria-hidden="true">→</span>
+            <div><strong>Modèle d’IA</strong><span>Prépare la réponse</span></div>
+          </div>
+          <p class="assembly-sources"><span aria-hidden="true">↑</span> <strong>Documents validés</strong> · L’application ne transmet que les extraits autorisés.</p>
+        </figure>
+        ${rounds.map(group).join("")}
+      </div>
+    </section>`;
+  }
+
   function solution(item, state) {
     const entries = Object.entries(item.answers);
     const count = entries.length;
     return `<section class="answer-section solution" id="solution" aria-labelledby="solution-title">
-      <div class="answer-section-head"><div><span class="eyebrow">Corrigé · ${item.title}</span><h1 id="solution-title" tabindex="-1">${count} métier${count===1?" retenu":"s retenus"}</h1></div></div>
-      <div class="answer-grid" style="--answer-columns:${count}">${entries.map(([id, explanation])=>`<article class="answer-card" data-revealed-role="${id}">
+      <div class="answer-section-head"><div><span class="eyebrow">Corrigé · ${item.title}</span><h1 id="solution-title" tabindex="-1">${count} métier${count===1?" retenu":"s retenus"}</h1></div>${button("Voir les livrables ↓","livrables")}</div>
+      <div class="answer-grid${count>3?" answer-grid--dense":""}" style="--answer-columns:${count}">${entries.map(([id, explanation])=>`<article class="answer-card" data-revealed-role="${id}">
         <div class="answer-identity"><div class="mini">${art(id)}</div><div><h2>${role(id).name}</h2><p>${role(id).job}</p></div></div>
         <div class="answer-reason"><span class="tech-label">Pourquoi ici ?</span><p>${explanation}</p></div>
       </article>`).join("")}</div>
       <p class="takeaway">${item.debrief}</p>
-      <details><summary>Autres contributions possibles</summary>${Object.entries(item.also).map(([id,text])=>`<p><strong>${role(id).name} :</strong> ${text}</p>`).join("")}<p class="small">Une autre proposition se défend si elle apporte une action concrète à cette situation.</p></details>
       ${otherProposals(item,state)}
       <p class="animator-note"><strong>À demander à la classe :</strong> ${item.prompt}</p>
-      <div class="round-actions no-print">${previous()}${button(currentRound===rounds.length-1?"Voir le bilan →":"Situation suivante →","next",true)}</div>
+      ${projectKit(item,currentRound,"jeu")}
+      <div class="round-actions no-print">${previous()}${button(currentRound===rounds.length-1?"Voir le bilan →":"Phase suivante →","next",true)}</div>
       </section>`;
   }
 
   function otherProposals(item,state) {
-    const others = [...state.selected].filter(id => !item.answers[id] && !item.also[id]);
+    const others = [...state.selected].filter(id => !Object.hasOwn(item.answers,id));
     if (!others.length) return "";
     return `<p class="notice"><strong>Autres propositions de la classe :</strong> ${others.map(id=>role(id).name).join(", ")}. Quelle action ferait la différence ici ?</p>`;
   }
 
   function recap() {
     const completed = answers.filter(item=>item.revealed).length;
-    main.innerHTML = `<section class="recap-hero"><div><div class="hero-index"><span class="index-led"></span><span class="index-meta">MISSION 001 / RAPPORT ${completed === rounds.length ? "FINAL" : "D’ÉTAPE"}</span></div><span class="eyebrow">Atelier Nova / ${completed === rounds.length ? "Parcours terminé" : "Mission en cours"}</span><h1>L’IA, c’est<br><span class="accent">collectif.</span></h1>
-      <p class="lead">${completed === rounds.length ? "Du premier échange à la mise à jour, votre équipe a mobilisé des compétences différentes." : "Votre équipe explore les contributions nécessaires pour accompagner le client."} Aucun métier ne fait tout. Chacun fait avancer le projet.</p>
-      <p class="notice">${completed} situation${completed>1?"s":""} révélée${completed>1?"s":""} sur ${rounds.length}. Ce compteur suit le déroulé, pas la note des élèves.</p>
-      </div><div class="recap-orbit" aria-label="Les métiers de l’équipe">${roles.slice(0,12).map(item=>`<span class="mini">${art(item.id)}</span>`).join("")}</div></section>
-      <div class="table-wrap"><table><thead><tr><th>Situation</th><th>Métiers retenus</th><th>Déroulé</th></tr></thead><tbody>${rounds.map((item,i)=>`<tr><td><a href="#jeu/${i+1}">${i+1}. ${item.title}</a></td><td>${answers[i].revealed ? Object.keys(item.answers).map(id=>`<span class="recap-name">${role(id).name}</span> · ${role(id).job}`).join("<br>") : "À découvrir"}</td><td class="recap-result">${answers[i].revealed?"Révélée":"À jouer"}</td></tr>`).join("")}</tbody></table></div>
+    const overview = completed===rounds.length?productAssembly("bilan"):`<section class="recap-hero"><div><div class="hero-index"><span class="index-led"></span><span class="index-meta">MISSION 001 / RAPPORT D’ÉTAPE</span></div><span class="eyebrow">Atelier Nova / Mission en cours</span><h1>L’IA, c’est<br><span class="accent">collectif.</span></h1>
+      <p class="lead">Votre équipe explore les contributions nécessaires pour accompagner le client. Aucun métier ne fait tout. Chacun fait avancer le projet.</p>
+      <p class="notice">${completed} phase${completed===1?"":"s"} sur ${rounds.length} ${completed===1?"abordée":"abordées"}.</p>
+      </div><div class="recap-orbit" aria-label="Les métiers de l’équipe">${roles.slice(0,12).map(item=>`<span class="mini">${art(item.id)}</span>`).join("")}</div></section>`;
+    main.innerHTML = `${overview}
+      <div class="table-wrap"><table><thead><tr><th>Phase</th><th>Métiers retenus</th><th>Déroulé</th></tr></thead><tbody>${rounds.map((item,i)=>`<tr><td><a href="#jeu/${i+1}">${i+1}. ${item.title}</a></td><td>${answers[i].revealed ? Object.keys(item.answers).map(id=>`<span class="recap-name">${role(id).name}</span> · ${role(id).job}`).join("<br>") : "À découvrir"}</td><td class="recap-result">${answers[i].revealed?"Révélée":"À jouer"}</td></tr>`).join("")}</tbody></table></div>
       <section class="panel"><h2>Le dernier tour de cartes</h2><p>Chaque élève termine cette phrase : <strong>« Mon métier sert à… et j’ai besoin de… pour… »</strong></p><p class="small">Puis : quel métier avez-vous découvert ? Lequel aimeriez-vous explorer ? Ces rôles peuvent être regroupés dans une petite entreprise : une carte n’est pas forcément une personne différente.</p></section>
       <div class="actions"><a class="button primary" href="#cartes">Retrouver les fiches</a>${completed < rounds.length ? `<a class="button" href="#jeu/${answers.findIndex(item => !item.revealed) + 1}">Reprendre la mission →</a>` : ""}${button("Rejouer la mission ↗","restart")}<a class="button" href="#guide">Guide animateur</a></div>`;
   }
 
   function guide() {
     document.body.dataset.print = "guide";
-    main.innerHTML = `<div class="page-heading"><div><span class="eyebrow">Prêt à animer</span><h1>Vous racontez.<br>Ils lèvent leur carte.</h1><p>35 à 45 minutes · Première pro · Aucun prérequis technique.</p></div><div class="actions no-print">${button("Imprimer le guide","print-guide",true)}<a class="button" href="#cartes">Imprimer les cartes</a></div></div>
-      <div class="guide-grid"><section class="panel"><h2>Avant l’arrivée de la classe · 5 min</h2><ol><li>Imprimez les 16 cartes en A4, portrait, à 100 %, sans en-têtes ni pieds de page. Quatre cartes par feuille, à découper ; pas de recto verso à aligner.</li><li>Pour 17 à 32 élèves, imprimez un deuxième jeu et dupliquez les métiers. Pour moins de 16 élèves, donnez deux cartes à certains élèves ou conservez les cartes restantes comme renforts.</li><li>Projetez le site. Le navigateur peut passer en plein écran avec F11. Aucune connexion n’est nécessaire une fois les fichiers copiés.</li><li>Distribuez les cartes et laissez deux minutes pour lire la mission. Aucune phase ni numérotation chronologique n’est indiquée sur les cartes. Le catalogue et le plateau partagent un ordre mélangé, stable pendant la partie.</li></ol></section>
-      <section class="panel"><h2>Le lancement · 3 min</h2><p><strong>À lire :</strong> « Vous travaillez chez Déclic Numérique, une société qui aide des clients à créer et utiliser des outils numériques. Atelier Nova veut un assistant IA pour retrouver ses procédures. Chacun de vous incarne un métier de l’équipe. »</p><p>« Je raconte une situation. Si votre métier a une action à faire, levez votre carte et expliquez laquelle en une phrase. Plusieurs cartes peuvent être utiles. Vous pouvez intervenir plusieurs fois ! »</p><p class="small">Les salariés du client restent les experts de leurs procédures. Ils participent aux essais et à la validation : on ne remplace pas leur jugement par l’IA.</p></section>
-      <section class="panel"><h2>À chaque situation · 2 à 3 min</h2><ol><li>Lisez l’histoire et laissez une vingtaine de secondes pour réfléchir. Les cartes décrivent des métiers, sans donner de réponse au scénario.</li><li>Les élèves lèvent leur carte et proposent une action. Vous pouvez noter leurs propositions à l’écran, sans obligation. Si deux métiers sont proposés, demandez ce que l’un transmet à l’autre.</li><li>Cliquez sur « Révéler les métiers ». Lisez le « Pourquoi ici ? » sous chaque carte. Ouvrez les autres contributions si la discussion le justifie, puis passez à la suite.</li></ol><p class="small">Sans score ni pénalité. Le corrigé présente les métiers les plus directement utiles dans cette scène, pas tous ceux qui pourraient intervenir.</p></section>
-      <section class="panel"><h2>Pour rester simple</h2><p><strong>IA :</strong> un outil qui peut produire une réponse, mais se tromper.<br><strong>Données :</strong> les informations utilisées par l’outil.<br><strong>Cloud :</strong> des ordinateurs accessibles à distance.<br><strong>UX/UI :</strong> la façon d’utiliser l’outil et ses écrans.<br><strong>DevOps :</strong> construire, mettre en service et maintenir le logiciel.<br><strong>Pentest :</strong> un test de sécurité autorisé.<br><strong>DPO :</strong> une personne qui conseille sur les données personnelles.</p><p>Les intitulés varient selon les entreprises. Il n’existe pas un poste par carte dans toutes les équipes. Le pentesteur peut intervenir depuis une autre entreprise ; le DPO peut être celui du client.</p></section></div>
-      <section class="panel"><h2>Quatre phases, dix situations</h2><p>${phases.map((phase,index)=>`${index+1}. <strong>${phase}</strong>`).join(" · ")}</p><p>Les situations 1 et 2 précisent le besoin ; 3 à 5 construisent la solution ; 6 et 7 éprouvent les réponses et les protections ; 8 à 10 couvrent l’ouverture, le support et l’amélioration.</p><p class="small">Ces phases racontent le projet, pas le classement des métiers. La sécurité se prépare dès le début, les essais se répètent et plusieurs métiers reviennent. Projetez le quiz, pas ce corrigé, pendant la partie.</p></section>
-      <section class="panel"><h2>Quand faire intervenir InnovIAc ?</h2><p>À la situation 5, il choisit comment l’IA retrouve et utilise les passages utiles. Devotron rend l’application utilisable ; Datapoulpe fournit les documents préparés. À la situation 6, Bugolux met l’erreur en évidence et InnovIAc enquête sur la façon dont la réponse est produite. Une panne de connexion ou un dossier mal classé n’appelle pas InnovIAc par défaut.</p><p class="small">Dans une petite équipe, une personne peut exercer plusieurs de ces fonctions. Le jeu distingue les contributions, pas les organigrammes.</p></section>
-      <h2 style="margin-top:40px">Votre conducteur et le corrigé</h2>
-      <div class="table-wrap"><table><thead><tr><th>Situation et question</th><th>Métiers retenus et pourquoi</th><th>Message à retenir / relance</th></tr></thead><tbody>${rounds.map((item,i)=>`<tr><td><strong>${i+1}. ${item.title}</strong><br>${item.story}<p><em>${item.question}</em></p></td><td>${Object.entries(item.answers).map(([id,text])=>`<p><strong>${role(id).name}</strong> · ${role(id).job}<br>${text}</p>`).join("")}</td><td>${item.debrief}<p><em>${item.prompt}</em></p></td></tr>`).join("")}</tbody></table></div>
-      <section class="panel"><h2>Terminer · 5 min</h2><p>Chaque élève explique son métier et nomme un métier avec qui il coopérerait. Faites repérer trois idées : il faut plusieurs compétences ; protéger et vérifier se fait tout au long du projet ; l’IA n’a pas toujours la réponse.</p><p class="small">La partie est conservée dans cet onglet après un rechargement si le navigateur autorise la sauvegarde. Pour une autre classe, utilisez « Nouvelle partie » depuis l’accueil ou « Rejouer la mission » au bilan.</p></section>
+    main.innerHTML = `<div class="page-heading"><div><span class="eyebrow">Guide animateur</span><h1>Quatre phases à jouer.</h1><p>25 à 35 minutes · Première pro · Aucun prérequis technique.</p></div><div class="actions no-print">${button("Imprimer le guide","print-guide",true)}<a class="button" href="#cartes">Imprimer les cartes</a></div></div>
+      <div class="guide-grid">
+      <section class="panel"><h2>Préparer l’atelier</h2><p>Imprimez les 16 cartes en A4 portrait à 100 %, quatre par feuille. Pour plus de 16 élèves, dupliquez les cartes ; pour moins de 16, donnez deux rôles à certains élèves pour que les 16 métiers soient représentés.</p><p>Projetez le quiz, pas le corrigé. Chaque élève lit le rôle de sa carte. Le catalogue et le plateau utilisent le même ordre mélangé.</p><p><strong>À lire :</strong> « Vous travaillez chez Déclic Numérique. Votre client, Atelier Nova, veut aider ses équipes à mieux trouver les informations de travail. Vous incarnez les métiers qui vont l’accompagner. »</p></section>
+      <section class="panel"><h2>Jouer une phase · 4 à 6 min</h2><ol><li>Lisez le contexte et les trois questions. Elles se discutent ensemble : ne révélez pas les métiers entre les questions.</li><li>Les élèves proposent des métiers et expliquent ce qu’ils feraient. La sélection à l’écran est facultative.</li><li>Révélez l’équipe retenue. Lisez le « Pourquoi ici ? », puis montrez les livrables et demandez ce que l’équipe transmet à la suite.</li></ol><p>Pas de score. Chacun des 16 métiers est retenu dans une seule phase du jeu, même s’il peut intervenir à d’autres moments dans un vrai projet.</p></section>
+      </div>
+      <h2 class="guide-heading">Conducteur et corrigés</h2>
+      ${rounds.map((item,i)=>`<section class="panel guide-phase"><h3>${i+1}. ${item.title}</h3><p>${item.story}</p>${issuesList(item)}
+        <dl class="guide-roles">${Object.entries(item.answers).map(([id,text])=>`<div><dt>${role(id).job}</dt><dd>${text}</dd></div>`).join("")}</dl>
+        <p><strong>À retenir :</strong> ${item.debrief}</p><p><strong>Relance :</strong> ${item.prompt}</p>
+        ${projectKit(item,i,"guide")}
+      </section>`).join("")}
+      ${productAssembly("guide")}
+      <section class="panel"><h2>Terminer · 5 min</h2><p>Demandez aux élèves de choisir une phase et d’expliquer comment deux métiers y coopèrent. Rappelez que, dans une entreprise, une même personne peut exercer plusieurs de ces fonctions.</p><p class="small">Pour une autre classe, utilisez « Nouvelle partie » depuis l’accueil ou « Rejouer la mission » au bilan.</p></section>
       <div class="actions no-print"><a class="button primary" href="#jeu/1">Lancer la mission →</a></div>`;
   }
 
@@ -947,6 +1230,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (dialog.open) dialog.close();
     delete document.body.dataset.print;
     const hash = location.hash || "#accueil";
+    const requestedRound = /^#jeu\/([1-9]\d*)(?:\/livrable\/([a-z]+))?$/.exec(hash);
     document.querySelectorAll("nav a").forEach(link=>{
       if(link.hash===hash) link.setAttribute("aria-current","page");
       else link.removeAttribute("aria-current");
@@ -954,10 +1238,19 @@ document.addEventListener("DOMContentLoaded", () => {
     if(hash==="#cartes") catalog();
     else if(hash==="#guide") guide();
     else if(hash==="#bilan") recap();
-    else if(/^#jeu\/(?:[1-9]|10)$/.test(hash)){
-      currentRound=Number(hash.split("/")[1])-1;
+    else if(requestedRound && Number(requestedRound[1]) <= rounds.length){
+      currentRound=Number(requestedRound[1])-1;
       round();
     } else home();
+    const requestedPiece = requestedRound?.[2];
+    if (requestedPiece) {
+      const piece = main.querySelector(`[data-artifact-id="${requestedPiece}"]`);
+      if (piece) {
+        piece.focus({preventScroll:true});
+        piece.scrollIntoView({block:"start"});
+        return;
+      }
+    }
     window.scrollTo(0,0);
     main.focus({preventScroll:true});
   }
@@ -993,6 +1286,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if(!answers[currentRound].revealed) break;
         location.hash=currentRound===rounds.length-1?"#bilan":`#jeu/${currentRound+2}`;
         break;
+      case "livrables": {
+        const heading = main.querySelector(".project-kit h2");
+        heading.focus({preventScroll:true});
+        heading.scrollIntoView({block:"start"});
+        break;
+      }
       case "previous":
         if(currentRound>0) location.hash=`#jeu/${currentRound}`;
         break;

@@ -35,9 +35,9 @@ Parcours de lecture et support d’animation : `https://nricl.github.io/MyPage/t
 
 Atelier collectif pour les lycéens, accessible depuis les ressources de l'accueil et à l'adresse `https://nricl.github.io/MyPage/fresque-metiers-tech-ia/`.
 
-- `fresque-metiers-tech-ia/index.html` : jeu autonome avec illustrations intégrées, 16 métiers, 10 situations et 4 phases.
+- `fresque-metiers-tech-ia/index.html` : jeu autonome avec illustrations intégrées, 16 métiers, 4 phases et une révélation collective par phase.
 - `fresque-metiers-tech-ia/cartes-metiers-a-imprimer.pdf` : cartes illustrées à distribuer.
-- `fresque-metiers-tech-ia/guide-animateur.pdf` : préparation et déroulé de l'atelier.
+- `fresque-metiers-tech-ia/guide-animateur.pdf` : préparation, déroulé, seize livrables illustrés et vue d'assemblage.
 - Les cartes décrivent les métiers sans donner d'indice lié à une situation. Le corrigé affiche le nombre de métiers retenus et un « Pourquoi ici ? » sous chaque carte. Aucun score ni récompense.
 - La partie est conservée dans cet onglet via `sessionStorage` (propositions, révélations et positions des cartes), sans données nominatives. Un avertissement signale tout problème de stockage. Une nouvelle partie efface la progression après confirmation.
 - Aucune dépendance ni compilation nécessaire pour le déploiement GitHub Pages. Lors d'une mise à jour, conserver le titre public, le retour vers My Page en haut à gauche et les liens PDF du pied de page.
