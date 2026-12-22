@@ -268,7 +268,6 @@ button.trading-card:is(:hover, :focus-visible)::after, .trading-card.is-tilting:
 details { border-block: 1px solid var(--cp-border); padding: 20px 0; margin: 24px 0; color: var(--cp-text-muted); font-size: 14px; }
 summary { color: var(--cp-text); cursor: pointer; font-weight: 650; }
 details p { margin: 14px 0 0; }
-.animator-note { color: var(--cp-text-muted); font-size: 14px; padding-left: 20px; border-left: 2px solid var(--cp-glacier); }
 .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .guide-grid h2 { font-size: 28px; margin-bottom: 22px; }
 .guide-grid p, .guide-grid li { font-size: 15px; }
@@ -777,8 +776,7 @@ window.PHASES = Object.freeze([
       title:"Le projet prend forme",
       handoff:"Les usages observés aident l’équipe à définir une première version avec le client."
     },
-    debrief:"Comprendre le problème ne veut pas encore dire choisir l’IA.",
-    prompt:"Que faudrait-il avoir compris avant de recommander l’IA ?"
+    debrief:"Comprendre le problème ne veut pas encore dire choisir l’IA."
   },
   {
     title:"Construire",
@@ -799,8 +797,7 @@ window.PHASES = Object.freeze([
       title:"De la conception à la première version",
       handoff:"L’équipe assemble l’écran, les sources et les règles de réponse suivant le plan de l’architecte."
     },
-    debrief:"L’écran, l’application, les documents et le modèle ont chacun une fonction.",
-    prompt:"Si les documents ne suffisent pas, que devrait dire l’assistant ?"
+    debrief:"L’écran, l’application, les documents et le modèle ont chacun une fonction."
   },
   {
     title:"Tester et protéger",
@@ -819,8 +816,7 @@ window.PHASES = Object.freeze([
       title:"Les preuves avant l’ouverture",
       handoff:"Le client décide d’ouvrir d’après les essais ; si un problème grave demeure, l’équipe corrige et teste de nouveau."
     },
-    debrief:"Un outil peut être facile à utiliser, mais donner une réponse fausse ou montrer une information interdite. Il faut vérifier les trois points.",
-    prompt:"Qu’est-ce qui vous ferait conseiller au client de reporter le lancement ?"
+    debrief:"Un outil peut être facile à utiliser, mais donner une réponse fausse ou montrer une information interdite. Il faut vérifier les trois points."
   },
   {
     title:"Déployer et améliorer",
@@ -841,8 +837,7 @@ window.PHASES = Object.freeze([
       title:"Un service disponible et suivi",
       handoff:"Le support oriente les incidents ; la mesure avant/après guide les améliorations."
     },
-    debrief:"Le modèle génère une réponse. Le service, lui, doit rester disponible, compris et utile.",
-    prompt:"Quel signe montrerait que l’assistant fait vraiment gagner du temps ?"
+    debrief:"Le modèle génère une réponse. Le service, lui, doit rester disponible, compris et utile."
   }
 ]);
 
@@ -1178,7 +1173,6 @@ document.addEventListener("DOMContentLoaded", () => {
       </article>`).join("")}</div>
       <p class="takeaway">${item.debrief}</p>
       ${otherProposals(item,state)}
-      <p class="animator-note"><strong>À demander à la classe :</strong> ${item.prompt}</p>
       ${projectKit(item,currentRound,"jeu")}
       <div class="round-actions no-print">${previous()}${button(currentRound===rounds.length-1?"Voir le bilan →":"Phase suivante →","next",true)}</div>
       </section>`;
@@ -1212,7 +1206,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <h2 class="guide-heading">Conducteur et corrigés</h2>
       ${rounds.map((item,i)=>`<section class="panel guide-phase"><h3>${i+1}. ${item.title}</h3><p>${item.story}</p>${issuesList(item)}
         <dl class="guide-roles">${Object.entries(item.answers).map(([id,text])=>`<div><dt>${role(id).job}</dt><dd>${text}</dd></div>`).join("")}</dl>
-        <p><strong>À retenir :</strong> ${item.debrief}</p><p><strong>Relance :</strong> ${item.prompt}</p>
+        <p><strong>À retenir :</strong> ${item.debrief}</p>
         ${projectKit(item,i,"guide")}
       </section>`).join("")}
       ${productAssembly("guide")}
