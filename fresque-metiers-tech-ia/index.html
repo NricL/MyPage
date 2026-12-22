@@ -1005,6 +1005,8 @@ document.addEventListener("DOMContentLoaded", () => {
   "use strict";
   const rounds = window.PHASES;
   const phases = rounds.map(item => item.title);
+  const minutesPerPhase = 10;
+  const workshopMinutes = rounds.length * minutesPerPhase;
   const game = window.createFresqueGame({
     roles: window.METIERS, rounds,
     getStorage: () => window.sessionStorage,
@@ -1048,7 +1050,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <h1>L’IA ne se<br>construit pas<br><span class="accent">toute seule.</span></h1>
       <p class="lead hero-lead">Un client. Un assistant à créer. Et toute une équipe derrière. Incarnez un métier, écoutez l’histoire et <strong>levez votre carte au bon moment.</strong></p>
       <div class="actions"><a class="button primary" href="${resume < 0 ? "#bilan" : `#jeu/${resume+1}`}">${resume < 0 ? "Voir le bilan" : resume > 0 ? "Reprendre la mission" : "À vous de jouer"} <span aria-hidden="true">↗</span></a><a class="button" href="#cartes">Rencontrer l’équipe</a>${answers.some(item=>item.revealed || item.selected.size) ? button("Nouvelle partie","restart") : ""}</div>
-      <ul class="facts"><li><strong>16</strong>métiers à incarner</li><li><strong>${rounds.length}</strong>phases à jouer</li><li><strong>30 min</strong>environ, en classe</li></ul></div>
+      <ul class="facts"><li><strong>16</strong>métiers à incarner</li><li><strong>${rounds.length}</strong>phases à jouer</li><li><strong>${workshopMinutes} min</strong>${minutesPerPhase} min par phase</li></ul></div>
       <div class="hero-stage character-stage" aria-label="ArchiSol, InnovIAc et Cyberisson, trois talents de votre équipe">
         <div class="character-halo" aria-hidden="true"></div>
         <div class="hero-sprite one">${art("architecture",false)}</div><div class="hero-sprite two">${art("ia",false)}</div><div class="hero-sprite three">${art("cyber",false)}</div>
@@ -1197,10 +1199,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function guide() {
     document.body.dataset.print = "guide";
-    main.innerHTML = `<div class="page-heading"><div><span class="eyebrow">Guide animateur</span><h1>Quatre phases à jouer.</h1><p>25 à 35 minutes · Première pro · Aucun prérequis technique.</p></div><div class="actions no-print">${button("Imprimer le guide","print-guide",true)}<a class="button" href="#cartes">Imprimer les cartes</a></div></div>
+    main.innerHTML = `<div class="page-heading"><div><span class="eyebrow">Guide animateur</span><h1>Quatre phases à jouer.</h1><p>${workshopMinutes} minutes de jeu · ${minutesPerPhase} min par phase · Première pro · Aucun prérequis technique.</p></div><div class="actions no-print">${button("Imprimer le guide","print-guide",true)}<a class="button" href="#cartes">Imprimer les cartes</a></div></div>
       <div class="guide-grid">
       <section class="panel"><h2>Préparer l’atelier</h2><p>Imprimez les 16 cartes en A4 portrait à 100 %, quatre par feuille. Pour plus de 16 élèves, dupliquez les cartes ; pour moins de 16, donnez deux rôles à certains élèves pour que les 16 métiers soient représentés.</p><p>Projetez le quiz, pas le corrigé. Chaque élève lit le rôle de sa carte. Le catalogue et le plateau utilisent le même ordre mélangé.</p><p><strong>À lire :</strong> « Vous travaillez chez Déclic Numérique. Votre client, Atelier Nova, veut aider ses équipes à mieux trouver les informations de travail. Vous incarnez les métiers qui vont l’accompagner. »</p></section>
-      <section class="panel"><h2>Jouer une phase · 4 à 6 min</h2><ol><li>Lisez le contexte et les trois questions. Elles se discutent ensemble : ne révélez pas les métiers entre les questions.</li><li>Les élèves proposent des métiers et expliquent ce qu’ils feraient. La sélection à l’écran est facultative.</li><li>Révélez l’équipe retenue. Lisez le « Pourquoi ici ? », puis montrez les livrables et demandez ce que l’équipe transmet à la suite.</li></ol><p>Pas de score. Chacun des 16 métiers est retenu dans une seule phase du jeu, même s’il peut intervenir à d’autres moments dans un vrai projet.</p></section>
+      <section class="panel"><h2>Jouer une phase · ${minutesPerPhase} min</h2><ol><li>Lisez le contexte et les trois questions. Elles se discutent ensemble : ne révélez pas les métiers entre les questions.</li><li>Les élèves proposent des métiers et expliquent ce qu’ils feraient. La sélection à l’écran est facultative.</li><li>Révélez l’équipe retenue. Lisez le « Pourquoi ici ? », puis montrez les livrables et demandez ce que l’équipe transmet à la suite.</li></ol><p>Pas de score. Chacun des 16 métiers est retenu dans une seule phase du jeu, même s’il peut intervenir à d’autres moments dans un vrai projet.</p></section>
       </div>
       <h2 class="guide-heading">Conducteur et corrigés</h2>
       ${rounds.map((item,i)=>`<section class="panel guide-phase"><h3>${i+1}. ${item.title}</h3><p>${item.story}</p>${issuesList(item)}
@@ -1209,7 +1211,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ${projectKit(item,i,"guide")}
       </section>`).join("")}
       ${productAssembly("guide")}
-      <section class="panel"><h2>Terminer · 5 min</h2><p>Demandez aux élèves de choisir une phase et d’expliquer comment deux métiers y coopèrent. Rappelez que, dans une entreprise, une même personne peut exercer plusieurs de ces fonctions.</p><p class="small">Pour une autre classe, utilisez « Nouvelle partie » depuis l’accueil ou « Rejouer la mission » au bilan.</p></section>
+      <p class="small no-print">Pour une autre classe, utilisez « Nouvelle partie » depuis l’accueil ou « Rejouer la mission » au bilan.</p>
       <div class="actions no-print"><a class="button primary" href="#jeu/1">Lancer la mission →</a></div>`;
   }
 
